@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💌 Pareja Sync</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0f0f0f;
+  color:white;
+  display:flex;
+  justify-content:center;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  padding:20px;
+}
+
+h1{ text-align:center; }
+
+select, input{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border:none;
+  border-radius:8px;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  background:#ff4d6d;
+  color:white;
+  font-weight:bold;
+}
+
+.box{
+  background:#1c1c1c;
+  padding:10px;
+  border-radius:10px;
+  margin-top:15px;
+  white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💌 Pareja Sync</h1>
+
+<select id="user">
+  <option value="yonathan">YONATHAN</option>
+  <option value="johanna">JOHANNA</option>
+</select>
+
+<input id="q1" placeholder="¿Cómo te sientes hoy?">
+<input id="q2" placeholder="¿Qué piensas de mí hoy?">
+
+<button onclick="guardarLocal()">Guardar respuestas</button>
+
+<div class="box" id="dataBox">Cargando...</div>
+
+</div>
+
+<script>
+let datos = {};
+
+async function cargarDatos(){
+  try{
+    const res = await fetch("data.json?v=" + Date.now());
+    datos = await res.json();
+
+    document.getElementById("dataBox").textContent =
+      JSON.stringify(datos, null, 2);
+  }catch(e){
+    document.getElementById("dataBox").textContent =
+      "Error cargando datos";
+  }
+}
+
+// SOLO LOCAL (porque GitHub Pages no deja escribir archivos)
+function guardarLocal(){
+  const user = document.getElementById("user").value;
+  const q1 = document.getElementById("q1").value;
+  const q2 = document.getElementById("q2").value;
+
+  alert(
+`Para guardar en GitHub:
+1. Copia esto
+2. Ve al repo
+3. Edita data.json
+4. Pega:
+
+{
+  "${user}": {
+    "q1": "${q1}",
+    "q2": "${q2}"
+  }
+}`
+  );
+}
+
+// refresco silencioso cada 15s (sin recargar página)
+setInterval(cargarDatos, 15000);
+
+// carga inicial
+cargarDatos();
+</script>
+
+</body>
+</html>
